@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#11101a" />
+  <title>PET MARKET</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">P</span><span>PET<span class="accent"> MARKET</span><small>ADOPT ME COLLECTION</small></span></a>
+      <nav><a href="#catalog">상품</a><a href="#support">고객센터</a></nav>
+      <div class="account-actions">
+        <span id="user-label" class="muted small">로그인 전</span>
+        <button id="open-auth" class="btn btn-ghost">로그인</button>
+        <button id="logout" class="btn btn-ghost hidden">로그아웃</button>
+        <button id="admin-nav" class="btn btn-primary hidden">관리자</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> YOUR PET COLLECTION STARTS HERE</div>
+          <h1>Find your next<br><span class="gradient-text">favorite pet.</span></h1>
+          <p>원하는 상품을 살펴보고 문의 또는 주문 요청을 남겨보세요.</p>
+          <a class="btn btn-primary" href="#catalog">상품 둘러보기 <span>↗</span></a>
+        </div>
+        <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-card"><span class="spark">✦</span><div class="pet-placeholder">🐉</div><b>DISCOVER</b><small>YOUR COLLECTION</small></div></div>
+      </section>
+
+      <section id="catalog" class="section">
+        <div class="section-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>상품 둘러보기</h2></div><div class="catalog-tools"><input id="search" class="field search" placeholder="상품 검색..." /><select id="category-filter" class="field"><option value="">전체 카테고리</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Ultra-Rare</option><option>Legendary</option><option>Neon</option><option>Mega</option></select></div></div>
+        <div id="product-grid" class="product-grid"><div class="empty-state">상품을 불러오는 중...</div></div>
+      </section>
+
+      <section id="support" class="section support-section">
+        <div><div class="eyebrow">NEED HELP?</div><h2>무엇을 도와드릴까요?</h2><p class="muted">로그인 후 문의를 남기면 내 문의 내역에서 답변을 확인할 수 있어요.</p></div>
+        <button id="support-button" class="btn btn-outline">1:1 문의하기 ↗</button>
+      </section>
+
+      <section id="my-orders" class="section hidden">
+        <div class="section-heading"><div><div class="eyebrow">MY ACTIVITY</div><h2>내 요청 내역</h2></div></div>
+        <div id="my-order-list" class="stack"></div>
+      </section>
+
+      <section id="admin-panel" class="section hidden">
+        <div class="section-heading"><div><div class="eyebrow">CONTROL CENTER</div><h2>관리자 대시보드</h2></div><span class="admin-pill">ADMIN ACCESS</span></div>
+        <div class="admin-grid">
+          <form id="product-form" class="panel stack">
+            <h3>상품 등록 / 수정</h3>
+            <input id="product-id" type="hidden" />
+            <label>상품명<input id="product-name" class="field" required maxlength="80" /></label>
+            <label>카테고리<select id="product-category" class="field"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Ultra-Rare</option><option>Legendary</option><option>Neon</option><option>Mega</option></select></label>
+            <label>가격 (원)<input id="product-price" class="field" type="number" min="0" step="100" required /></label>
+            <label>이미지 URL<input id="product-image" class="field" type="url" placeholder="https://..." /></label>
+            <label>설명<textarea id="product-description" class="field" rows="3"></textarea></label>
+            <label class="check-row"><input id="product-active" type="checkbox" checked /> 판매 표시</label>
+            <div class="row"><button class="btn btn-primary" type="submit">저장</button><button class="btn btn-ghost" id="product-reset" type="button">초기화</button></div>
+          </form>
+          <div class="panel stack"><h3>상품 관리</h3><div id="admin-products" class="stack compact"></div></div>
+        </div>
+        <div class="panel stack admin-lower"><h3>주문 요청 관리</h3><div id="admin-orders" class="stack compact"></div></div>
+        <div class="panel stack admin-lower"><h3>1:1 문의 관리</h3><div id="admin-tickets" class="stack compact"></div></div>
+      </section>
+    </main>
+    <footer><span>© PET MARKET</span><span>본 사이트는 독립적으로 운영되는 카탈로그·문의 관리 템플릿입니다.</span></footer>
+  </div>
+
+  <dialog id="auth-dialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="닫기">×</button></form>
+    <div class="eyebrow">WELCOME</div><h2 id="auth-title">로그인</h2>
+    <form id="auth-form" class="stack">
+      <label>아이디 대신 이메일<input id="auth-email" class="field" type="email" autocomplete="email" required placeholder="email@example.com" /></label>
+      <label>비밀번호<input id="auth-password" class="field" type="password" minlength="8" autocomplete="current-password" required placeholder="8자 이상" /></label>
+      <button id="auth-submit" class="btn btn-primary" type="submit">로그인</button>
+    </form>
+    <p class="muted small" id="auth-switch-text">계정이 없나요? <button id="auth-switch" class="text-button">회원가입</button></p>
+  </dialog>
+
+  <dialog id="request-dialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="닫기">×</button></form>
+    <div class="eyebrow">REQUEST</div><h2>상품 요청</h2>
+    <form id="request-form" class="stack">
+      <input id="request-product-id" type="hidden" />
+      <p id="request-product-name" class="muted"></p>
+      <label>Roblox 사용자명<input id="roblox-name" class="field" required maxlength="40" placeholder="사용자명 입력" /></label>
+      <label>요청 메모<textarea id="request-note" class="field" rows="3" placeholder="전달하고 싶은 내용을 적어주세요."></textarea></label>
+      <p class="notice">이 양식은 요청 접수용입니다. 결제나 게임 아이템 전달을 보장하지 않습니다. 계정 비밀번호나 상품권 PIN을 입력하지 마세요.</p>
+      <button class="btn btn-primary" type="submit">요청 제출</button>
+    </form>
+  </dialog>
+
+  <dialog id="ticket-dialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="닫기">×</button></form>
+    <div class="eyebrow">CUSTOMER SUPPORT</div><h2>1:1 문의</h2>
+    <form id="ticket-form" class="stack">
+      <label>문의 유형<select id="ticket-category" class="field"><option>상품 문의</option><option>주문 문의</option><option>계정 문의</option><option>기타</option></select></label>
+      <label>제목<input id="ticket-title" class="field" required maxlength="100" /></label>
+      <label>문의 내용<textarea id="ticket-body" class="field" rows="5" required maxlength="3000"></textarea></label>
+      <button class="btn btn-primary" type="submit">문의 등록</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
